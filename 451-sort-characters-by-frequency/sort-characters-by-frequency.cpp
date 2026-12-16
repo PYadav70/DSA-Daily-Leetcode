@@ -1,29 +1,22 @@
 class Solution {
 public:
-    typedef pair<char,int>P;
-    struct lambda{
-        bool operator()(P&p1, P&p2){
-            return p1.second < p2.second;
-        }
-    };
-    
     string frequencySort(string s) {
-        priority_queue<P, vector<P>, lambda>pq;
-        unordered_map<char,int>mp;
-
-        for(char &ch : s){
-            mp[ch]++;
-        }
-        for(auto &it:mp){
-            pq.push({it.first, it.second});
-        }
+        int n = s.size();
+        unordered_map<char, int>mp;
         string result = "";
 
-        while(!pq.empty()){
-            P temp = pq.top();
-            pq.pop();
+        for(int i=0; i<n; i++){
+            mp[s[i]]++;
+        }
+        vector<pair<int, char>>v;
 
-            result  += string (temp.second, temp.first);
+        for(auto it : mp){
+            v.push_back({it.second, it.first});
+        }
+        sort(v.rbegin(), v.rend());
+
+        for(auto it: v){
+            result += string(it.first, it.second);
         }
         return result;
     }
